@@ -2,15 +2,11 @@
   "name": "@rubenvillar/design-system-astro",
   "version": "4.0.7",
   "description": "Mi sistema de diseño personal",
-  "main": "src/index.ts",
-  "types": "src/index.ts",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
   "files": [
-    "src/components",
-    "src/styles",
-    "src/utils",
-    "src/index.ts",
-    "src/env.d.ts",
-    "dist/cli"
+    "dist"
   ],
   "bin": {
     "design-system-astro": "./dist/cli/index.js"
@@ -41,7 +37,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "tsup && powershell -Command \"Copy-Item -Path 'src/components' -Destination 'dist' -Recurse -Force; Copy-Item -Path 'src/utils' -Destination 'dist' -Recurse -Force\"",
     "build:cli": "tsup",
     "preview": "astro preview",
     "check": "astro check"
@@ -49,7 +45,11 @@
   "author": "Ruben Villar",
   "license": "ISC",
   "exports": {
-    ".": "./src/index.ts",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
     "./styles.css": "./src/styles/globals.css"
   },
   "dependencies": {

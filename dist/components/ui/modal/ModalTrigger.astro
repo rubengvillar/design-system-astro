@@ -1,0 +1,20 @@
+---
+import type { HTMLTag } from "astro/types";
+import type { PolymorphicProps } from "../../../types/polymorphic";
+import { classMerge } from "../../../utils/classMerge";
+
+type Props<T extends HTMLTag = "button"> = PolymorphicProps<T> & {
+  target: string;
+};
+
+const { target, class: className, as: Tag = "button", ...rest } = Astro.props;
+---
+
+<Tag
+  data-modal-target={target}
+  type={Tag === "button" ? "button" : undefined}
+  class={className}
+  {...rest}
+>
+  <slot />
+</Tag>

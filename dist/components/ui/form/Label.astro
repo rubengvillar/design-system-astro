@@ -1,0 +1,19 @@
+---
+import type { HTMLTag } from "astro/types";
+import type { PolymorphicProps } from "../../../types/polymorphic";
+import { classMerge } from "../../../utils/classMerge";
+
+type Props<T extends HTMLTag = "label"> = PolymorphicProps<T>;
+
+const { class: className, as: Tag = "label", ...rest } = Astro.props;
+---
+
+<Tag
+  class={classMerge(
+    "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+    className
+  )}
+  {...rest}
+>
+  <slot />
+</Tag>

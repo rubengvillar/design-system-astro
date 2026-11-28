@@ -1,0 +1,86 @@
+---
+import type { HTMLTag } from "astro/types";
+import type { PolymorphicProps } from "../../../types/polymorphic";
+import { classMerge } from "../../../utils/classMerge";
+
+type Props<T extends HTMLTag = "div"> = PolymorphicProps<T> & {
+  id: string;
+};
+
+const { id, class: className, as: Tag = "div", ...rest } = Astro.props;
+---
+
+<ui-modal id={id} class={classMerge("contents", className)} {...rest}>
+  <slot />
+</ui-modal>
+
+<script>
+  class UIModal extends HTMLElement {
+    private dialog: HTMLDialogElement | null = null;
+    private triggers: NodeListOf<Element> | null = null;
+    private closeButtons: NodeListOf<Element> | null = null;
+
+    constructor() {
+      super();
+    }
+
+    connectedCallback() {
+      // Delay initialization
+      setTimeout(() => this.init(), 0);
+    }
+
+    init() {
+      this.dialog = this.querySelector('dialog');
+      if (!this.dialog) return;
+
+      this.triggers = document.querySelectorAll(`[data-modal-target="${this.id}"]`);
+      this.closeButtons = this.querySelectorAll('[data-modal-close]');
+
+      this.triggers.forEach(t => {
+        t.addEventListener('click', () => this.open());
+      });
+
+      this.closeButtons.forEach(b => {
+        b.addEventListener('click', () => this.close());
+      });
+
+      // Close on backdrop click
+      this.dialog.addEventListener('click', (e) => {
+        if (!this.dialog) return;
+        const rect = this.dialog.getBoundingClientRect();
+        const isInDialog = (
+            rect.top <= e.clientY && 
+            e.clientY <= rect.top + rect.height &&
+            rect.left <= e.clientX && 
+            e.clientX <= rect.left + rect.width
+        );
+        if (!isInDialog) {
+          this.close();
+        }
+      });
+      
+      this.dialog.addEventListener('close', () => {
+          document.body.style.overflow = '';
+          this.dispatchEvent(new CustomEvent('modal-closed'));
+      });
+    }
+
+    open() {
+      if (this.dialog && !this.dialog.open) {
+        this.dialog.showModal();
+        document.body.style.overflow = 'hidden';
+        this.dispatchEvent(new CustomEvent('modal-opened'));
+      }
+    }
+
+    close() {
+      if (this.dialog && this.dialog.open) {
+        this.dialog.close();
+      }
+    }
+  }
+
+  if (!customElements.get('ui-modal')) {
+    customElements.define('ui-modal', UIModal);
+  }
+</script>

@@ -31082,7 +31082,7 @@ async function createCommand2() {
 
 // src/cli/index.ts
 var program2 = new Command();
-program2.name("design-system-astro").description("CLI interactiva para @rubenvillar/design-system-astro").version("4.0.7", "-v, --version", "Muestra la versi\xF3n");
+program2.name("design-system-astro").description("CLI interactiva para @rubenvillar/design-system-astro").version("4.1.0", "-v, --version", "Muestra la versi\xF3n");
 program2.command("init").description("Configura el design system en un proyecto Astro existente").action(initCommand);
 program2.command("create").description("Crea un nuevo proyecto Astro con el design system preconfigurado").action(createCommand2);
 program2.parse();

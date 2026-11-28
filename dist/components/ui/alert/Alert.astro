@@ -1,0 +1,56 @@
+---
+import { createVariants } from "../../../utils/variants";
+import type { HTMLTag } from "astro/types";
+import type { PolymorphicProps } from "../../../types/polymorphic";
+
+const alertVariants = createVariants(
+  "relative w-full rounded-[var(--radius)] border p-4 flex items-start gap-4",
+  {
+    variant: {
+      default: "border-border bg-background text-foreground",
+      error:
+        "border-red-500/50 bg-red-50 text-red-900 dark:bg-red-900/10 dark:text-red-200 dark:border-red-900/50",
+      success:
+        "border-green-500/50 bg-green-50 text-green-900 dark:bg-green-900/10 dark:text-green-200 dark:border-green-900/50",
+      warning:
+        "border-yellow-500/50 bg-yellow-50 text-yellow-900 dark:bg-yellow-900/10 dark:text-yellow-200 dark:border-yellow-900/50",
+    },
+  }
+);
+
+type Props<T extends HTMLTag = "div"> = PolymorphicProps<T> & {
+  variant?: "default" | "error" | "success" | "warning";
+};
+
+const {
+  variant = "default",
+  class: className,
+  as: Tag = "div",
+  ...rest
+} = Astro.props;
+---
+
+<ui-alert>
+  <Tag
+    role="alert"
+    class={alertVariants({ variant, class: className })}
+    {...rest}
+  >
+    <slot />
+  </Tag>
+</ui-alert>
+
+<script>
+  class UiAlert extends HTMLElement {
+    constructor() {
+      super();
+      this.addEventListener("alert-dismiss", () => {
+        this.style.display = "none";
+      });
+    }
+  }
+
+  if (!customElements.get("ui-alert")) {
+    customElements.define("ui-alert", UiAlert);
+  }
+</script>

@@ -1,0 +1,21 @@
+---
+import type { HTMLTag } from "astro/types";
+import type { PolymorphicProps } from "../../../types/polymorphic";
+import { classMerge } from "../../../utils/classMerge";
+
+type Props<T extends HTMLTag = "div"> = PolymorphicProps<T>;
+
+const { class: className, as: Tag = "div", ...rest } = Astro.props;
+---
+
+<Tag
+  role="tablist"
+  aria-orientation="horizontal"
+  class={classMerge(
+    "inline-flex h-10 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground",
+    className
+  )}
+  {...rest}
+>
+  <slot />
+</Tag>

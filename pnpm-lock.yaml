@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@rubenvillar/design-system-astro': 'link:'
+  '@rubenvillar/design-system-astro': link:.
 
 importers:
 

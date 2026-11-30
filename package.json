@@ -37,7 +37,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "tsup && powershell -Command \"Copy-Item -Path 'src/components' -Destination 'dist' -Recurse -Force; Copy-Item -Path 'src/utils' -Destination 'dist' -Recurse -Force; Copy-Item -Path 'src/env.d.ts' -Destination 'dist' -Force\"",
+    "build": "tsup && node scripts/copy-assets.mjs",
     "build:cli": "tsup",
     "preview": "astro preview",
     "check": "astro check"

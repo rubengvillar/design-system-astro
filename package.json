@@ -37,7 +37,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "tsup && node scripts/copy-assets.mjs",
+    "build": "tsup && node scripts/copy-assets.mjs && astro build",
     "build:cli": "tsup",
     "preview": "astro preview",
     "check": "astro check"

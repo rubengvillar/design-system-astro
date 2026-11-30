@@ -17,10 +17,9 @@ const isValid = validateSchema(schema);
 const jsonString = JSON.stringify(schema);
 ---
 
-{isValid && (
+{isValid ? (
   <script type="application/ld+json" data-seo="json-ld" set:html={jsonString} />
-)}
-{!isValid && (
-  <!-- SEO: Invalid JSON-LD schema provided -->
+) : (
+  null
 )}
 <slot />

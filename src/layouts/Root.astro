@@ -1,0 +1,37 @@
+---
+import SEO from '../components/seo/SEO.astro';
+import ThemeScript from '../components/seo/ThemeScript.astro';
+import type { SEOProps } from '../components/seo/types';
+
+interface Props {
+  title?: string;
+  description?: string;
+  seo?: SEOProps;
+  lang?: string;
+}
+
+const { 
+  title, 
+  description, 
+  seo,
+  lang = 'es'
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <ThemeScript />
+    <SEO 
+      title={title} 
+      description={description}
+      {...seo}
+    >
+      <slot name="seo-head" slot="metatags-prepend" />
+    </SEO>
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen bg-background text-foreground font-sans antialiased">
+    <slot />
+  </body>
+</html>

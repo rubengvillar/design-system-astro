@@ -1,0 +1,17 @@
+---
+import { Dashboard as DashboardLayout } from '@rubenvillar/design-system-astro';
+import Root from './Root.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = 'Admin - Rubén Villar', description } = Astro.props;
+---
+
+<Root title={title} description={description}>
+  <DashboardLayout title={title}>
+    <slot />
+  </DashboardLayout>
+</Root>

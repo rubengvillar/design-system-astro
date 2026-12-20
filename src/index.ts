@@ -1,5 +1,8 @@
 // src/index.ts
 // SEO y metadata
+export { default as Root } from './layouts/Root.astro';
+export { default as Dashboard } from './layouts/Dashboard.astro';
+export { default as Admin } from './layouts/Admin.astro';
 export { default as Container } from './components/layouts/Container.astro';
 export { default as Grid } from './components/layouts/Grid.astro';
 export { default as GridItem } from './components/layouts/GridItem.astro';

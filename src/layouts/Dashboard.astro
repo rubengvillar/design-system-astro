@@ -1,0 +1,44 @@
+---
+import Root from './Root.astro';
+import Navbar from '../components/ui/navbar/Navbar.astro';
+import NavbarBrand from '../components/ui/navbar/NavbarBrand.astro';
+import NavbarContent from '../components/ui/navbar/NavbarContent.astro';
+import Sidebar from '../components/ui/sidebar/Sidebar.astro';
+import SidebarContent from '../components/ui/sidebar/SidebarContent.astro';
+import SidebarItem from '../components/ui/sidebar/SidebarItem.astro';
+import Footer from '../components/ui/footer/Footer.astro';
+import type { SEOProps } from '../components/seo/types';
+
+interface Props {
+  title?: string;
+  description?: string;
+  seo?: SEOProps;
+}
+
+const { title, description, seo } = Astro.props;
+---
+
+<Root title={title} description={description} seo={seo}>
+  <Navbar slot="head">
+    <NavbarBrand>
+      <a href="/">Logo</a>
+    </NavbarBrand>
+    <NavbarContent />
+  </Navbar>
+  
+  <div class="flex min-h-screen">
+    <Sidebar class="hidden md:block w-64 border-r">
+      <SidebarContent>
+        <SidebarItem href="/cliente">Resumen</SidebarItem>
+        <SidebarItem href="/cliente/proyectos">Mis Proyectos</SidebarItem>
+        <SidebarItem href="/cliente/citas">Mis Citas</SidebarItem>
+      </SidebarContent>
+    </Sidebar>
+    
+    <main class="flex-1 p-8">
+      <slot />
+    </main>
+  </div>
+  
+  <Footer />
+</Root>
